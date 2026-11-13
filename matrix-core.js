@@ -1010,6 +1010,7 @@ function buildSlideQueue(data) {
   queue.push({ type: 'MODULE', id: 'ct-insta', url: instaUrl, title: "Coasters Tavern Instagram", pinned: true, priority: 7, duration: getModDur('ct-insta', 30) });
   queue.push({ type: 'MODULE', id: 'ct-loyalty', url: 'loyalty-slide.html', title: "Coasters Loyalty App", pinned: true, priority: 6, duration: getModDur('ct-loyalty', 30), accentColor: '#89CFF0' });
   queue.push({ type: 'MODULE', id: 'ct-west', url: resolveModuleUrl('../_ct-WEST/index.html', 'https://mrmegatronix.github.io/_ct-WEST/index.html'), title: "Wild West Karaoke", priority: 15, duration: getModDur('ct-west', 30), accentColor: '#d97706' });
+  queue.push({ type: 'MODULE', id: 'ct-xmas26', url: resolveModuleUrl('../_ct-XMAS26/xmas26tv.html', 'https://mrmegatronix.github.io/_ct-XMAS26/xmas26tv.html'), title: "Christmas Party 2026", pinned: true, priority: 4, duration: getModDur('ct-xmas26', 60), accentColor: '#dc2626' });
   // queue.push({ type: 'MODULE', id: 'ct-trip', url: '../_ct-TRIP/index.html', title: "Live Bus Tracking", priority: 50, duration: getModDur('ct-trip', 120) });
 
   // Flame Lantern Logo Slide removed from recurring queue (opening slide only in index.html)
@@ -1923,6 +1924,7 @@ function renderActiveSlide(skipBroadcast = false, overrideDelay = null) {
       if (slide.id === 'ct-loyalty') moduleColor = '#89CFF0';
       if (slide.id === 'ct-trip') moduleColor = '#10b981';
       if (slide.id === 'ct-west') moduleColor = '#d97706';
+      if (slide.id === 'ct-xmas26') moduleColor = '#dc2626';
       if (slide.id === 'ct-wea1') moduleColor = '#38bdf8';
       
       document.documentElement.style.setProperty('--theme-color', moduleColor);
