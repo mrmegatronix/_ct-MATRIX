@@ -790,6 +790,17 @@ function getDefaultBackground(eventType, title) {
 
 function getAceDrawWindow() {
   const now = new Date();
+  const ACE_SERIES_START = new Date('2026-12-19T00:00:00+13:00');
+  if (now < ACE_SERIES_START) {
+    return {
+      isTueDrawTime: false,
+      isTueBuildup: false,
+      isSatDrawTime: false,
+      isSatBuildup: false,
+      isDrawTime: false,
+      isBuildup: false
+    };
+  }
   const nzTimeStr = now.toLocaleString("en-US", { timeZone: "Pacific/Auckland" });
   const nzDate = new Date(nzTimeStr);
   const nzDay = nzDate.getDay();
