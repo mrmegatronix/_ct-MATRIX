@@ -749,6 +749,9 @@ function parseCSVToEvents(text) {
     if (nameStr === 'event name' || dateStr === 'date' || typeStr === 'event type') return false;
     const timeStr = (e.time || '').toLowerCase();
     const descStr = (e.notes || '').toLowerCase();
+    if (/\bpast\b/i.test(e.time || '')) {
+      return false;
+    }
     const isAllBlacks = nameStr.includes('all blacks') || typeStr.includes('all blacks');
     if (!isAllBlacks && (nameStr.includes('tbc') || timeStr.includes('tbc') || descStr.includes('tbc'))) {
       return false;
@@ -912,6 +915,10 @@ function buildSlideQueue(data) {
 
             if (ruthlessString.includes('tbc') || ruthlessString.includes('tba') || 
                 ruthlessString.includes('to be confirmed') || ruthlessString.includes('to be announced')) {
+              return;
+            }
+
+            if (/\bpast\b/i.test(ev.time || '')) {
               return;
             }
 
