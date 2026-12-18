@@ -987,6 +987,10 @@ function buildSlideQueue(data) {
                 }
             }
 
+            const isNyeKaraoke =
+              ((ev.title || '').toLowerCase().includes('new year') || (ev.title || '').toLowerCase().includes('nye')) &&
+              ((ev.title || '').toLowerCase().includes('karaoke') || (ev.event_type || '').toLowerCase().includes('karaoke'));
+
             queue.push({
               id: detId,
               type: 'EVENT',
@@ -1006,7 +1010,7 @@ function buildSlideQueue(data) {
               bgImage: ev.bgImage || getDefaultBackground(ev.event_type, ev.title),
               fgImage: ev.fgImage,
               bubbleText: ev.bubbleText,
-              duration: ev.duration || 30, // Default to 30s for all slides
+              duration: isNyeKaraoke ? 120 : (ev.duration || 30), // 2 minutes for NYE poster, default 30s
               footerQR: ev.footerQR,
               footerLink: ev.footerLink,
               transition: ev.transition || (ev.slideType === 'MENU' ? 'PanDown' : ''),
