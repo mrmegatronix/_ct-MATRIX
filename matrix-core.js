@@ -1010,6 +1010,8 @@ function buildSlideQueue(data) {
               bgImage: ev.bgImage || getDefaultBackground(ev.event_type, ev.title),
               fgImage: ev.fgImage,
               bubbleText: ev.bubbleText,
+              pinned: isNyeKaraoke ? true : false,
+              priority: isNyeKaraoke ? 2 : 50,
               duration: isNyeKaraoke ? 120 : (ev.duration || 30), // 2 minutes for NYE poster, default 30s
               footerQR: ev.footerQR,
               footerLink: ev.footerLink,

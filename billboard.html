@@ -1208,6 +1208,15 @@
             <iframe src="${slide.url}" style="width: 1920px; height: 1080px; border: none; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.185185); transform-origin: center center; pointer-events: none; position: absolute; background: #000;" scrolling="no"></iframe>
           </div>
         `;
+      } else if (
+        ((slide.title || '').toLowerCase().includes('new year') || (slide.title || '').toLowerCase().includes('nye')) &&
+        ((slide.title || '').toLowerCase().includes('karaoke') || (slide.subType || '').toLowerCase().includes('karaoke'))
+      ) {
+        newSlide.innerHTML = `
+          <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; border-radius: 8px;">
+            <iframe src="nye-west-poster.html" style="width: 1920px; height: 1080px; border: none; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.185185); transform-origin: center center; pointer-events: none; position: absolute; background: #000;" scrolling="no"></iframe>
+          </div>
+        `;
       } else if (isLogo) {
         newSlide.innerHTML = `
           <div class="slide-bg" style="display:flex; justify-content:center; align-items:center; background-color: ${bgColor};">
