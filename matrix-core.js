@@ -788,6 +788,17 @@ function getDefaultBackground(eventType, title) {
   return '';
 }
 
+const HOLIDAY_MODULE_RESUME = {
+  'ct-quiz': new Date('2027-01-13T00:00:00+13:00'), // 2nd Wednesday of January 2027
+  'ct-mmr': new Date('2027-01-14T00:00:00+13:00')   // 2nd Thursday of January 2027
+};
+
+function isModuleHolidayPaused(id, now = new Date()) {
+  const normId = normalizeModuleId(id);
+  const resumeDate = HOLIDAY_MODULE_RESUME[normId];
+  return Boolean(resumeDate && now < resumeDate);
+}
+
 function getAceDrawWindow() {
   const now = new Date();
   const ACE_SERIES_START = new Date('2026-12-19T00:00:00+13:00');
@@ -921,6 +932,28 @@ function buildSlideQueue(data) {
               return;
             }
 
+            // Holiday Pause Filters:
+            // - Quiz slides paused until 2nd Wednesday of January 2027 (13 Jan 2027)
+            // - Raffle slides paused until 2nd Thursday of January 2027 (14 Jan 2027)
+            if (!isPreviewTarget) {
+              const evTitleLower = (ev.title || '').toLowerCase();
+              const evTypeLower = (ev.event_type || '').toLowerCase();
+              const isQuizEvent = evTitleLower.includes('quiz') || evTypeLower.includes('quiz');
+              if (isQuizEvent) {
+                const quizResume = HOLIDAY_MODULE_RESUME['ct-quiz'];
+                if ((targetDate && targetDate < quizResume) || (!targetDate && new Date() < quizResume)) {
+                  return;
+                }
+              }
+              const isRaffleEvent = evTitleLower.includes('raffle') || evTypeLower.includes('raffle');
+              if (isRaffleEvent) {
+                const mmrResume = HOLIDAY_MODULE_RESUME['ct-mmr'];
+                if ((targetDate && targetDate < mmrResume) || (!targetDate && new Date() < mmrResume)) {
+                  return;
+                }
+              }
+            }
+
             // 2. All Blacks games between 11pm and 10am: do not display slide
             if (isAllBlacks && ev.time) {
               const gameTime = parseTimeStringToHours(ev.time);
@@ -1021,7 +1054,6 @@ function buildSlideQueue(data) {
   queue.push({ type: 'MODULE', id: 'ct-insta', url: instaUrl, title: "Coasters Tavern Instagram", pinned: true, priority: 7, duration: getModDur('ct-insta', 30) });
   queue.push({ type: 'MODULE', id: 'ct-loyalty', url: 'loyalty-slide.html', title: "Coasters Loyalty App", pinned: true, priority: 6, duration: getModDur('ct-loyalty', 30), accentColor: '#89CFF0' });
   queue.push({ type: 'MODULE', id: 'ct-west', url: resolveModuleUrl('../_ct-WEST/index.html', 'https://mrmegatronix.github.io/_ct-WEST/index.html'), title: "Wild West Karaoke", priority: 15, duration: getModDur('ct-west', 30), accentColor: '#d97706' });
-  queue.push({ type: 'MODULE', id: 'ct-xmas26', url: resolveModuleUrl('../_ct-XMAS26/xmas26tv.html', 'https://mrmegatronix.github.io/_ct-XMAS26/xmas26tv.html'), title: "Christmas Party 2026", pinned: true, priority: 4, duration: getModDur('ct-xmas26', 60), accentColor: '#dc2626' });
   // queue.push({ type: 'MODULE', id: 'ct-trip', url: '../_ct-TRIP/index.html', title: "Live Bus Tracking", priority: 50, duration: getModDur('ct-trip', 120) });
 
   // Flame Lantern Logo Slide removed from recurring queue (opening slide only in index.html)
@@ -1029,7 +1061,7 @@ function buildSlideQueue(data) {
   // 4. Apply Module Filters
   let filteredQueue = queue.filter(s => {
     if (s.disabled) return false;
-    if (s.type === 'MODULE' && disabledModules.includes(normalizeModuleId(s.id))) return false;
+    if (s.type === 'MODULE' && (disabledModules.includes(normalizeModuleId(s.id)) || isModuleHolidayPaused(s.id))) return false;
     return true;
   });
 
@@ -1436,6 +1468,9 @@ function isSlideActive(slide) {
 
   // Module-Specific Scheduling Logic
   if (slide.type === 'MODULE') {
+    if (isModuleHolidayPaused(slide.id, now)) {
+      return false;
+    }
     const schedules = (window.MATRIX.CONFIG && window.MATRIX.CONFIG.moduleSchedules) || {};
     const modSched = schedules[slide.id];
     if (modSched && modSched.enabled) {
@@ -1469,6 +1504,11 @@ function isSlideActive(slide) {
  * Get Module Schedule Status Helper
  */
 function getModuleStatus(id) {
+  const normId = normalizeModuleId(id);
+  if (isModuleHolidayPaused(normId)) {
+    const label = normId === 'ct-quiz' ? 'PAUSED (13 JAN 2027)' : 'PAUSED (14 JAN 2027)';
+    return { mode: 'OFF', label, active: false };
+  }
   const config = window.MATRIX.CONFIG || {};
   const disabled = config.disabledModules || [];
   if (disabled.includes(id)) {
@@ -1935,12 +1975,18 @@ function renderActiveSlide(skipBroadcast = false, overrideDelay = null) {
       if (slide.id === 'ct-loyalty') moduleColor = '#89CFF0';
       if (slide.id === 'ct-trip') moduleColor = '#10b981';
       if (slide.id === 'ct-west') moduleColor = '#d97706';
-      if (slide.id === 'ct-xmas26') moduleColor = '#dc2626';
       if (slide.id === 'ct-wea1') moduleColor = '#38bdf8';
       
       document.documentElement.style.setProperty('--theme-color', moduleColor);
       document.documentElement.style.setProperty('--theme-glow', `${moduleColor}60`);
       slideEl.innerHTML = `<iframe src="${slide.url}" class="module-frame" id="module-${slide.id}"></iframe>`;
+    } else if (
+      ((slide.title || '').toLowerCase().includes('new year') || (slide.title || '').toLowerCase().includes('nye')) &&
+      ((slide.title || '').toLowerCase().includes('karaoke') || (slide.subType || '').toLowerCase().includes('karaoke'))
+    ) {
+      document.documentElement.style.setProperty('--theme-color', '#ffb703');
+      document.documentElement.style.setProperty('--theme-glow', '#ffb70360');
+      slideEl.innerHTML = `<iframe src="nye-west-poster.html" class="module-frame" id="nye-west-poster-frame"></iframe>`;
     } else {
       const isPromo = slide.type === 'PROMO';
       const isLogo = slide.isLogo || (!slide.title && !slide.subtitle && slide.bgImage && slide.bgImage.includes('LOGO'));
