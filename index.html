@@ -12,13 +12,13 @@
     rel="stylesheet">
   <link rel="stylesheet" href="matrix-styles.css?v=202609221730">
   <style>
-    /* Slide Controls - hover to reveal */
+    /* Slide Controls - hidden on live display */
     .slide-controls {
+      display: none !important;
       position: fixed;
       top: 1.5rem;
       left: 1.5rem;
       z-index: 5000;
-      display: flex;
       align-items: center;
       gap: 0.8rem;
       padding: 0.8rem 1.2rem;
@@ -28,13 +28,9 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
       opacity: 0;
+      pointer-events: none;
       transform: translateY(-10px);
       transition: all 0.3s ease;
-    }
-
-    body:hover .slide-controls {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .ctrl-btn {
