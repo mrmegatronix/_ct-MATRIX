@@ -1066,6 +1066,7 @@ function buildSlideQueue(data) {
   queue.push({ type: 'MODULE', id: 'ct-faceb', url: facebUrl, title: "Coasters Tavern Facebook", pinned: true, priority: 7, duration: getModDur('ct-faceb', 30) });
   queue.push({ type: 'MODULE', id: 'ct-insta', url: instaUrl, title: "Coasters Tavern Instagram", pinned: true, priority: 7, duration: getModDur('ct-insta', 30) });
   queue.push({ type: 'MODULE', id: 'ct-loyalty', url: 'loyalty-slide.html', title: "Coasters Loyalty App", pinned: true, priority: 6, duration: getModDur('ct-loyalty', 30), accentColor: '#89CFF0' });
+  queue.push({ type: 'MODULE', id: 'ct-hours', url: 'venue-hours.html', title: "Venue Hours", pinned: true, priority: 4, duration: getModDur('ct-hours', 60), accentColor: '#dc2626' });
   queue.push({ type: 'MODULE', id: 'ct-west', url: resolveModuleUrl('../_ct-WEST/index.html', 'https://mrmegatronix.github.io/_ct-WEST/index.html'), title: "Wild West Karaoke", priority: 15, duration: getModDur('ct-west', 30), accentColor: '#d97706' });
   // queue.push({ type: 'MODULE', id: 'ct-trip', url: '../_ct-TRIP/index.html', title: "Live Bus Tracking", priority: 50, duration: getModDur('ct-trip', 120) });
 
@@ -1986,6 +1987,7 @@ function renderActiveSlide(skipBroadcast = false, overrideDelay = null) {
       if (slide.id === 'ct-faceb') moduleColor = '#1877F2';
       if (slide.id === 'ct-insta') moduleColor = '#E1306C';
       if (slide.id === 'ct-loyalty') moduleColor = '#89CFF0';
+      if (slide.id === 'ct-hours') moduleColor = '#dc2626';
       if (slide.id === 'ct-trip') moduleColor = '#10b981';
       if (slide.id === 'ct-west') moduleColor = '#d97706';
       if (slide.id === 'ct-wea1') moduleColor = '#38bdf8';
